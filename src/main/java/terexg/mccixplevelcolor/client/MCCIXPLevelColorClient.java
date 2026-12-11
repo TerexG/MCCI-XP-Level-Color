@@ -15,7 +15,7 @@ public class MCCIXPLevelColorClient implements ClientModInitializer {
 
 	@Override
 	public void onInitializeClient() {
-		Config.HANDLER.load();
+		Config.handler.load();
 		ClientPlayConnectionEvents.JOIN.register((_, _, client) -> {
 			ServerData server = client.getCurrentServer();
 			onMCCIsland = server != null && isMCCIslandAddress(server.ip);
@@ -33,13 +33,13 @@ public class MCCIXPLevelColorClient implements ClientModInitializer {
     }
 
 	public static int[] getExperienceLevelColor(int level) {
-		switch (Config.HANDLER.instance().mode) {
+		switch (Config.handler.instance().mode) {
 			case "static":
 				return new int[]{0xFFFFE600, 0xFF590000};
 			case "dynamic":
 				return getDynamicColor(level);
 			case "custom":
-				return new int[]{Config.HANDLER.instance().customColor, Config.HANDLER.instance().customOutlineColor};
+				return new int[]{Config.handler.instance().customColor, Config.handler.instance().customOutlineColor};
 			default:
 				return new int[]{0xFF80FF20, 0xFF000000};
 		}
@@ -63,15 +63,15 @@ public class MCCIXPLevelColorClient implements ClientModInitializer {
 		} else if (level < 80) {
 			return new int[]{0xFF8DF0D3, 0xFF154AB5};
 		} else if (level < 90) {
-			return new int[]{0xFF91F1FF, 0xFF6002BB};
+			return new int[]{0xFFFF9EFF, 0xFF6002BB};
 		} else if (level < 100) {
-			return new int[]{0xFFF75BFF, 0xFF7B0035};
+			return new int[]{0xFFFFD66D, 0xFFA30045};
 		} else {
-			return new int[]{0xFFF278FD, 0xFF191672};
+			return new int[]{0xFFF278FD, 0xFF161641};
 		}
 	}
 
 	public static boolean modEnabled() {
-		return Config.HANDLER.instance().mode != "vanilla" && (onMCCIsland || Config.HANDLER.instance().disableMCCICheck);
+		return Config.handler.instance().mode != "vanilla" && (onMCCIsland || Config.handler.instance().disableMCCICheck);
 	}
 }

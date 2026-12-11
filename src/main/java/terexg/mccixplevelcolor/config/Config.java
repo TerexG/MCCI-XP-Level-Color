@@ -7,7 +7,7 @@ import net.minecraft.resources.Identifier;
 import net.fabricmc.loader.api.FabricLoader;
 
 public class Config {
-    public static ConfigClassHandler<Config> HANDLER = ConfigClassHandler.createBuilder(Config.class)
+    public static ConfigClassHandler<Config> handler = ConfigClassHandler.createBuilder(Config.class)
             .id(Identifier.fromNamespaceAndPath("mcci-xp-level-color", "config"))
             .serializer(config -> GsonConfigSerializerBuilder.create(config)
                     .setPath(FabricLoader.getInstance().getConfigDir().resolve("mcci-xp-level-color.json5"))
